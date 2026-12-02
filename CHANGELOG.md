@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.3](https://github.com/pagopa/emd-payment-core/compare/v1.6.2...v1.6.3) (2026-12-02)
+
+
+### Bug Fixes
+
+* [MMC-1460] Update order and set creationDate ([#115](https://github.com/pagopa/emd-payment-core/issues/115)) ([35d4f26](https://github.com/pagopa/emd-payment-core/commit/35d4f266245aee7f0b35d1bd5eb571c632aac4ec))
+
 ## [1.6.2](https://github.com/pagopa/emd-payment-core/compare/v1.6.1...v1.6.2) (2026-11-09)
 
 
