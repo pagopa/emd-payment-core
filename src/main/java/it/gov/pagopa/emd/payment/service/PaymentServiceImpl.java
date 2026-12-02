@@ -219,6 +219,7 @@ public class PaymentServiceImpl implements PaymentService {
                 .iun(paymentAttempt.getOriginId())
                 .tppId(tppId)
                 .attemptsCount(attemptsCount)
+                .createdAt(paymentAttempt.getCreatedAt())
                 .build();
     }
 

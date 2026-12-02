@@ -6,6 +6,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.Instant;
+
 /** Compact payment summary returned by payment search. */
 @Data
 @Builder
@@ -18,5 +20,6 @@ public class PaymentSearchItemDTO {
     private String businessName;
     private String entityId;
     private long attemptsCount;
+    private Instant createdAt;
 }
 
