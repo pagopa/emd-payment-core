@@ -22,34 +22,16 @@ import java.util.HashMap;
 @Builder
 public class TppDTO {
     private String tppId;
-
-    @NotBlank(message = "Entity ID must not be blank")
-    @Pattern(regexp = "^(\\d{11}|[A-Za-z0-9]{16})$", message = "Entity ID must be 11 digits or up to 16 alphanumeric characters")
     private String entityId;
-
-    @NotBlank(message = "Business name must not be blank")
     private String businessName;
-
-    @Pattern(regexp = "^(https?|ftp)://[^ /$.?#].[^ ]*$", message = "Message URL must be a valid URL")
     private String messageUrl;
-
-    @Pattern(regexp = "^(https?|ftp)://[^ /$.?#].[^ ]*$", message = "Authentication URL must be a valid URL")
     private String authenticationUrl;
-
-    @NotNull(message = "Authentication type must not be null")
     private AuthenticationType authenticationType;
-
     private Boolean state;
     private LocalDateTime creationDate;
     private LocalDateTime lastUpdateDate;
-
-    @NotNull(message = "pspDenomination must not be null")
     private String pspDenomination;
-
-    @NotNull(message = "Agent Link must not be null")
     private HashMap<String, AgentLink> agentLinks;
-
-    @NotNull(message = "IsPaymentEnabled must not be null")
     private Boolean isPaymentEnabled;
 }
 
