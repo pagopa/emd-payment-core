@@ -14,6 +14,7 @@ import it.gov.pagopa.emd.payment.model.AttemptDetails;
 import it.gov.pagopa.emd.payment.repository.PaymentAttemptRepository;
 import it.gov.pagopa.emd.payment.repository.RetrievalRepository;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.bson.types.ObjectId;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -139,12 +140,12 @@ class PaymentServiceImplTest {
         firstRequest.setLimit(1);
         StepVerifier.create(paymentServiceImpl.searchPayments(firstRequest))
                 .assertNext(response -> {
-                    org.junit.jupiter.api.Assertions.assertTrue(response.isHasNext());
-                    org.junit.jupiter.api.Assertions.assertEquals(firstId.toHexString(), response.getNextCursor());
-                    org.junit.jupiter.api.Assertions.assertEquals(2, response.getTotalElements());
-                    org.junit.jupiter.api.Assertions.assertEquals(2, response.getTotalPages());
-                    org.junit.jupiter.api.Assertions.assertEquals(1, response.getPageSize());
-                    org.junit.jupiter.api.Assertions.assertEquals("tpp-1", response.getContent().getFirst().getTppId());
+                    Assertions.assertTrue(response.isHasNext());
+                    Assertions.assertEquals(firstId.toHexString(), response.getNextCursor());
+                    Assertions.assertEquals(2, response.getTotalElements());
+                    Assertions.assertEquals(2, response.getTotalPages());
+                    Assertions.assertEquals(1, response.getPageSize());
+                    Assertions.assertEquals("tpp-1", response.getContent().getFirst().getTppId());
                 })
                 .verifyComplete();
 
@@ -154,10 +155,10 @@ class PaymentServiceImplTest {
         secondRequest.setCursor(firstId.toHexString());
         StepVerifier.create(paymentServiceImpl.searchPayments(secondRequest))
                 .assertNext(response -> {
-                    org.junit.jupiter.api.Assertions.assertFalse(response.isHasNext());
-                    org.junit.jupiter.api.Assertions.assertNull(response.getNextCursor());
-                    org.junit.jupiter.api.Assertions.assertEquals(2, response.getTotalElements());
-                    org.junit.jupiter.api.Assertions.assertEquals("IUN-1", response.getContent().getFirst().getIun());
+                    Assertions.assertFalse(response.isHasNext());
+                    Assertions.assertNull(response.getNextCursor());
+                    Assertions.assertEquals(2, response.getTotalElements());
+                    Assertions.assertEquals("IUN-1", response.getContent().getFirst().getIun());
                 })
                 .verifyComplete();
     }
@@ -172,12 +173,12 @@ class PaymentServiceImplTest {
 
         StepVerifier.create(paymentServiceImpl.searchPayments(request))
                 .assertNext(response -> {
-                    org.junit.jupiter.api.Assertions.assertTrue(response.getContent().isEmpty());
-                    org.junit.jupiter.api.Assertions.assertEquals(0, response.getTotalElements());
-                    org.junit.jupiter.api.Assertions.assertEquals(0, response.getTotalPages());
-                    org.junit.jupiter.api.Assertions.assertEquals(20, response.getPageSize());
-                    org.junit.jupiter.api.Assertions.assertFalse(response.isHasNext());
-                    org.junit.jupiter.api.Assertions.assertNull(response.getNextCursor());
+                    Assertions.assertTrue(response.getContent().isEmpty());
+                    Assertions.assertEquals(0, response.getTotalElements());
+                    Assertions.assertEquals(0, response.getTotalPages());
+                    Assertions.assertEquals(20, response.getPageSize());
+                    Assertions.assertFalse(response.isHasNext());
+                    Assertions.assertNull(response.getNextCursor());
                 })
                 .verifyComplete();
 
@@ -204,12 +205,14 @@ class PaymentServiceImplTest {
 
         StepVerifier.create(paymentServiceImpl.searchPayments(request))
                 .assertNext(response -> {
-                    org.junit.jupiter.api.Assertions.assertFalse(response.isHasNext());
-                    org.junit.jupiter.api.Assertions.assertNull(response.getNextCursor());
-                    org.junit.jupiter.api.Assertions.assertEquals(2, response.getTotalElements());
-                    org.junit.jupiter.api.Assertions.assertEquals(1, response.getTotalPages());
-                    org.junit.jupiter.api.Assertions.assertEquals("tpp-2", response.getContent().get(0).getTppId());
-                    org.junit.jupiter.api.Assertions.assertEquals(0, response.getContent().get(1).getAttemptsCount());
+                    Assertions.assertFalse(response.isHasNext());
+                    Assertions.assertNull(response.getNextCursor());
+                    Assertions.assertEquals(2, response.getTotalElements());
+                    Assertions.assertEquals(1, response.getTotalPages());
+                    Assertions.assertEquals("tpp-2", response.getContent().get(0).getTppId());
+                    Assertions.assertEquals(0, response.getContent().get(1).getAttemptsCount());
+                    // legacy documents without createdAt keep a null creation date
+                    Assertions.assertNull(response.getContent().get(1).getCreatedAt());
                 })
                 .verifyComplete();
 
@@ -222,6 +225,8 @@ class PaymentServiceImplTest {
     void testPaymentSearchMapsFieldsDirectlyFromPaymentAttempt() {
         PaymentAttempt payment = paymentAttempt(
                 new ObjectId("507f1f77bcf86cd799439031"), "IUN-4", "tpp-4", 3);
+        java.time.Instant createdAt = java.time.Instant.parse("2026-07-10T12:45:56.792Z");
+        payment.setCreatedAt(createdAt);
         when(paymentAttemptRepository.searchPayments("IUN-4", null, null, 20))
                 .thenReturn(Flux.just(payment));
         when(paymentAttemptRepository.countSearchPayments("IUN-4", null)).thenReturn(Mono.just(1L));
@@ -232,11 +237,12 @@ class PaymentServiceImplTest {
         StepVerifier.create(paymentServiceImpl.searchPayments(request))
                 .assertNext(response -> {
                     PaymentSearchItemDTO item = response.getContent().getFirst();
-                    org.junit.jupiter.api.Assertions.assertEquals("tpp-4", item.getTppId());
-                    org.junit.jupiter.api.Assertions.assertEquals("IUN-4", item.getIun());
-                    org.junit.jupiter.api.Assertions.assertEquals(3, item.getAttemptsCount());
-                    org.junit.jupiter.api.Assertions.assertEquals(1, response.getTotalElements());
-                    org.junit.jupiter.api.Assertions.assertEquals(1, response.getTotalPages());
+                    Assertions.assertEquals("tpp-4", item.getTppId());
+                    Assertions.assertEquals("IUN-4", item.getIun());
+                    Assertions.assertEquals(3, item.getAttemptsCount());
+                    Assertions.assertEquals(createdAt, item.getCreatedAt());
+                    Assertions.assertEquals(1, response.getTotalElements());
+                    Assertions.assertEquals(1, response.getTotalPages());
                 })
                 .verifyComplete();
 
@@ -259,18 +265,18 @@ class PaymentServiceImplTest {
 
         StepVerifier.create(paymentServiceImpl.searchPayments(new PaymentSearchRequestDTO()))
                 .assertNext(response -> {
-                    org.junit.jupiter.api.Assertions.assertEquals(3, response.getContent().size());
-                    org.junit.jupiter.api.Assertions.assertEquals("Business 6", response.getContent().get(0).getBusinessName());
-                    org.junit.jupiter.api.Assertions.assertEquals("ENTITY-6", response.getContent().get(1).getEntityId());
-                    org.junit.jupiter.api.Assertions.assertNull(response.getContent().get(2).getBusinessName());
-                    org.junit.jupiter.api.Assertions.assertEquals(3, response.getTotalElements());
+                    Assertions.assertEquals(3, response.getContent().size());
+                    Assertions.assertEquals("Business 6", response.getContent().get(0).getBusinessName());
+                    Assertions.assertEquals("ENTITY-6", response.getContent().get(1).getEntityId());
+                    Assertions.assertNull(response.getContent().get(2).getBusinessName());
+                    Assertions.assertEquals(3, response.getTotalElements());
                 })
                 .verifyComplete();
 
         org.mockito.ArgumentCaptor<TppBatchRequestDTO> requestCaptor =
                 org.mockito.ArgumentCaptor.forClass(TppBatchRequestDTO.class);
         verify(tppConnectorImpl).getTppsByIds(requestCaptor.capture());
-        org.junit.jupiter.api.Assertions.assertEquals(List.of("tpp-6", "tpp-7"), requestCaptor.getValue().getIds());
+        Assertions.assertEquals(List.of("tpp-6", "tpp-7"), requestCaptor.getValue().getIds());
     }
 
     @Test
@@ -299,7 +305,7 @@ class PaymentServiceImplTest {
 
         StepVerifier.create(paymentServiceImpl.searchPayments(request))
                 .assertNext(response -> {
-                    org.junit.jupiter.api.Assertions.assertEquals("tpp-5", response.getContent().getFirst().getTppId());
+                    Assertions.assertEquals("tpp-5", response.getContent().getFirst().getTppId());
                 })
                 .verifyComplete();
 
