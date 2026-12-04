@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/pagopa/emd-payment-core/compare/v1.6.3...v1.7.0) (2026-12-04)
+
+
+### Features
+
+* [MMC-1576] Update search DTO ([#118](https://github.com/pagopa/emd-payment-core/issues/118)) ([e58e84a](https://github.com/pagopa/emd-payment-core/commit/e58e84a637f23a7a825b3336bea603fcf491dfdf))
+
 ## [1.6.3](https://github.com/pagopa/emd-payment-core/compare/v1.6.2...v1.6.3) (2026-12-02)
 
 
