@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.7.1](https://github.com/pagopa/emd-payment-core/compare/v1.7.0...v1.7.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* [MMC-1578] Removed unused validation on TppDTO ([#120](https://github.com/pagopa/emd-payment-core/issues/120)) ([dceaa48](https://github.com/pagopa/emd-payment-core/commit/dceaa4804d4232c327c37bb77c0d9369f4af4deb))
+* **deps:** bump the non-major-updates group across 1 directory with 10 updates ([#97](https://github.com/pagopa/emd-payment-core/issues/97)) ([795051d](https://github.com/pagopa/emd-payment-core/commit/795051d14e2fda4f8f20ed4393f537fb061a7818))
+
 ## [1.7.0](https://github.com/pagopa/emd-payment-core/compare/v1.6.3...v1.7.0) (2026-12-04)
 
 
