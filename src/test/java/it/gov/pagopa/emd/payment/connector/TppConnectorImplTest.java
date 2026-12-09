@@ -1,8 +1,11 @@
 package it.gov.pagopa.emd.payment.connector;
 
 import it.gov.pagopa.emd.payment.dto.TppDTO;
+import it.gov.pagopa.emd.payment.dto.TppBatchRequestDTO;
+import it.gov.pagopa.emd.payment.dto.TppBatchResponseDTO;
 import okhttp3.mockwebserver.MockResponse;
 import okhttp3.mockwebserver.MockWebServer;
+import okhttp3.mockwebserver.RecordedRequest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -22,8 +25,7 @@ class TppConnectorImplTest {
     private static final String TPP_JSON =
             "{\"tppId\":\"TPP_OK_1\",\"entityId\":\"ENTITY_OK_1\",\"businessName\":\"Test Business\"," +
             "\"messageUrl\":\"https://example.com/message\",\"authenticationUrl\":\"https://example.com/auth\"," +
-            "\"authenticationType\":\"OAUTH2\",\"contact\":{\"name\":\"John Doe\",\"number\":\"+1234567890\"," +
-            "\"email\":\"contact@example.com\"},\"state\":true}";
+            "\"authenticationType\":\"OAUTH2\",\"state\":true}";
 
     private static MockResponse okTppResponse() {
         return new MockResponse()
@@ -54,7 +56,7 @@ class TppConnectorImplTest {
     void testGetTppInfoOk() {
         mockWebServer.enqueue(new MockResponse()
                 .setResponseCode(200)
-                .setBody("{\"tppId\":\"TPP_OK_1\",\"entityId\":\"ENTITY_OK_1\",\"businessName\":\"Test Business\",\"messageUrl\":\"https://example.com/message\",\"authenticationUrl\":\"https://example.com/auth\",\"authenticationType\":\"OAUTH2\",\"contact\":{\"name\":\"John Doe\",\"number\":\"+1234567890\",\"email\":\"contact@example.com\"},\"state\":true}")
+                .setBody("{\"tppId\":\"TPP_OK_1\",\"entityId\":\"ENTITY_OK_1\",\"businessName\":\"Test Business\",\"messageUrl\":\"https://example.com/message\",\"authenticationUrl\":\"https://example.com/auth\",\"authenticationType\":\"OAUTH2\",\"state\":true}")
                 .addHeader("Content-Type", "application/json"));
 
         Mono<TppDTO> resultMono = tppConnector.getTppByEntityId("TPP_OK_1");
@@ -67,10 +69,27 @@ class TppConnectorImplTest {
         assertThat(tppDTO.getMessageUrl()).isEqualTo("https://example.com/message");
         assertThat(tppDTO.getAuthenticationUrl()).isEqualTo("https://example.com/auth");
         assertThat(tppDTO.getAuthenticationType()).isEqualTo(OAUTH2);
-        assertThat(tppDTO.getContact().getName()).isEqualTo("John Doe");
-        assertThat(tppDTO.getContact().getNumber()).isEqualTo("+1234567890");
-        assertThat(tppDTO.getContact().getEmail()).isEqualTo("contact@example.com");
         assertThat(tppDTO.getState()).isTrue();
+    }
+
+    @Test
+    void testGetTppsByIdsSendsVersionedBatchRequest() throws Exception {
+        mockWebServer.enqueue(new MockResponse()
+                .setResponseCode(200)
+                .setBody("{\"results\":[{\"tppId\":\"TPP_1\",\"businessName\":\"Business\",\"entityId\":\"ENTITY_1\"}],\"missingTppIds\":[\"TPP_MISSING\"]}")
+                .addHeader("Content-Type", "application/json"));
+
+        TppBatchResponseDTO response = tppConnector.getTppsByIds(
+                new TppBatchRequestDTO(java.util.List.of("TPP_1", "TPP_MISSING"))).block();
+        RecordedRequest request = mockWebServer.takeRequest();
+
+        assertThat(request.getMethod()).isEqualTo("POST");
+        assertThat(request.getPath()).isEqualTo("/emd/tpp/batch");
+        assertThat(request.getHeader("X-API-Version")).isEqualTo("1");
+        assertThat(request.getBody().readUtf8()).isEqualTo("{\"ids\":[\"TPP_1\",\"TPP_MISSING\"]}");
+        assertThat(response.getResults()).hasSize(1);
+        assertThat(response.getResults().getFirst().getBusinessName()).isEqualTo("Business");
+        assertThat(response.getMissingTppIds()).containsExactly("TPP_MISSING");
     }
 
     // ── retry tests ───────────────────────────────────────────────────────────

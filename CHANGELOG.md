@@ -1,5 +1,50 @@
 # Changelog
 
+## [1.7.0](https://github.com/pagopa/emd-payment-core/compare/v1.6.3...v1.7.0) (2026-12-04)
+
+
+### Features
+
+* [MMC-1576] Update search DTO ([#118](https://github.com/pagopa/emd-payment-core/issues/118)) ([e58e84a](https://github.com/pagopa/emd-payment-core/commit/e58e84a637f23a7a825b3336bea603fcf491dfdf))
+
+## [1.6.3](https://github.com/pagopa/emd-payment-core/compare/v1.6.2...v1.6.3) (2026-12-02)
+
+
+### Bug Fixes
+
+* [MMC-1460] Update order and set creationDate ([#115](https://github.com/pagopa/emd-payment-core/issues/115)) ([35d4f26](https://github.com/pagopa/emd-payment-core/commit/35d4f266245aee7f0b35d1bd5eb571c632aac4ec))
+
+## [1.6.2](https://github.com/pagopa/emd-payment-core/compare/v1.6.1...v1.6.2) (2026-11-09)
+
+
+### Bug Fixes
+
+* [MMC-1317] Tpp refactor ([#106](https://github.com/pagopa/emd-payment-core/issues/106)) ([ba9060d](https://github.com/pagopa/emd-payment-core/commit/ba9060db479e4aced19b8a9050a66013189510f2))
+* reset release please tracking ([8ba1369](https://github.com/pagopa/emd-payment-core/commit/8ba1369bdf692b4ccc034d99208803e349134a33))
+* trigger release ([a749761](https://github.com/pagopa/emd-payment-core/commit/a749761f4ef182c80d3629cb0fbbaf3bb4682b83))
+
+## [1.6.2](https://github.com/pagopa/emd-payment-core/compare/v1.6.1...v1.6.2) (2026-11-09)
+
+
+### Bug Fixes
+
+* [MMC-1317] Tpp refactor ([#106](https://github.com/pagopa/emd-payment-core/issues/106)) ([ba9060d](https://github.com/pagopa/emd-payment-core/commit/ba9060db479e4aced19b8a9050a66013189510f2))
+
+## [1.6.1](https://github.com/pagopa/emd-payment-core/compare/v1.6.0...v1.6.1) (2026-11-05)
+
+
+### Bug Fixes
+
+* [MMC-1003] add information to save retrieval log ([#105](https://github.com/pagopa/emd-payment-core/issues/105)) ([b8a40e3](https://github.com/pagopa/emd-payment-core/commit/b8a40e3d8e511f02185352052f704299433d97df))
+
+## [1.6.0](https://github.com/pagopa/emd-payment-core/compare/v1.5.4...v1.6.0) (2026-10-15)
+
+
+### Features
+
+* [MMC-1191] add tpp info to search endpoint ([#102](https://github.com/pagopa/emd-payment-core/issues/102)) ([1f820cb](https://github.com/pagopa/emd-payment-core/commit/1f820cb6ba11c8a5d78cbdcef249e54d7ef82843))
+* [MMC-1191] payment search endpoint add ([#98](https://github.com/pagopa/emd-payment-core/issues/98)) ([efab5f2](https://github.com/pagopa/emd-payment-core/commit/efab5f29f6be354cc6b4ade4555caba4adb3f6b3))
+
 ## [1.5.4](https://github.com/pagopa/emd-payment-core/compare/v1.5.3...v1.5.4) (2026-07-21)
 
 
